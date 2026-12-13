@@ -15,6 +15,7 @@
 #define L_WSWAP 7
 #define L_WCMD_ARR 8
 #define L_WCMD_NUM 9
+#define L_NAV_WIN 10
 #include "leds.dtsi"
 
 / {
@@ -116,6 +117,49 @@
             mods = <(MOD_LCTL|MOD_RCTL)>;
         };
 
+        /*
+        * 7. NAV: D + 📸 sostenidas = capa de navegación mientras se sostiene;
+        *    tocadas juntas = la deja fija (otra vez = la apaga). nav_lock "bloquea" la capa
+        *    para que soltar el combo no la apague.
+        */
+
+        nav_lock: nav_lock {
+            compatible = "zmk,behavior-toggle-layer";
+            #binding-cells = <1>;
+            toggle-mode = "flip";
+            locking;
+        };
+
+        nav: nav {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            flavor = "hold-preferred";
+            tapping-term-ms = <200>;
+            bindings = <&mo>, <&nav_lock>;
+        };
+
+        // Seleccionar palabra / línea (Mac: Option y Cmd; Windows: Ctrl e Inicio/Fin)
+        sel_word: sel_word {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&macro_tap &kp LA(LEFT) &kp LA(LS(RIGHT))>;
+        };
+        sel_line: sel_line {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&macro_tap &kp LG(LEFT) &kp LG(LS(RIGHT))>;
+        };
+        sel_word_win: sel_word_win {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&macro_tap &kp LC(LEFT) &kp LC(LS(RIGHT))>;
+        };
+        sel_line_win: sel_line_win {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&macro_tap &kp HOME &kp LS(END)>;
+        };
+
         // Cmd+Backspace en Windows: borrar hasta el inicio de la línea
         wdel_line: wdel_line {
             compatible = "zmk,behavior-macro";
@@ -150,9 +194,9 @@
         };
 
         layer_d {
-            bindings = <&lt L_ARR LC(D)>;
+            bindings = <&nav L_ARR L_ARR>;
             key-positions = <15 37>;
-            layers = <L_BASE L_WIN L_WCMD>;
+            layers = <L_BASE L_WIN L_WCMD L_ARR L_NAV_WIN>;
             timeout-ms = <200>;
         };
 
@@ -189,6 +233,10 @@
             then-layer = <L_WCMD_ARR>;
         };
         // Cmd + números en Windows: Ctrl + número (pestañas del navegador)
+        nav_windows {
+            if-layers = <L_ARR L_WIN>;
+            then-layer = <L_NAV_WIN>;
+        };
         wcmd_numbers {
             if-layers = <L_NUM L_WCMD>;
             then-layer = <L_WCMD_NUM>;
@@ -257,20 +305,23 @@
         };
 
         arrows_layer: arrows_layer {
+            // Navegación y edición. Sostener D + 📸 (pulgar izq.) = momentáneo; tocarlas juntas = queda fija
+            // (los LEDs se quedan prendidos); tocarlas otra vez = se apaga.
             // -----------------------------------------------------------------------------------------
-            // |      |CLR* |     |     |     |     |   |     |     | UP  |     |     | BSPC |
-            // | CTRL |     |     |     | ⓘ  |     |   |     |LEFT |DOWN |RIGHT|     |      |
-            // | SHFT |     |     |     | 💡  | CAL |   |     | BT1 | BT2 | BT3 |     | SHFT |
+            // |      |CLR* |     |     |⇤tab |tab⇥ |   |PgUp |⇠pal | UP  |pal⇢ |selpal|⌫pal |
+            // | CTRL |     |SHFT | (D) | ⓘ  |     |   |⇤lín |LEFT |DOWN |RIGHT|lín⇥ |sellín|
+            // | SHFT |     |     |     | 💡  | CAL |   |PgDn | BT1 | BT2 | BT3 |Supr | SHFT |
             //                    | GUI |     | SPC |   | ENT | GUI | ALT |
+            // S = Shift: sostenla y todo lo de la derecha selecciona en vez de moverse.
+            // En Windows (BT2) la capa nav_win cambia palabra/línea a Ctrl+flecha, Inicio y Fin.
             // CLR* = borra el perfil Bluetooth actual, solo sosteniendo 1 segundo.
-            // BT1-3 están donde 1 2 3 en la capa numbers.
             // ⓘ = resumen 4 s (batería + Bluetooth). 💡 = apaga/enciende todas las luces.
             // CAL = calibración de LEDs (un punto recorre la cadena; tócala otra vez para parar).
 
             bindings = <
-&trans            &bt_clear BT_CLR_CMD 0  &trans  &trans    &trans               &trans       &trans   &trans             &kp UP          &trans          &trans  &kp BACKSPACE
-&kp LEFT_CONTROL  &trans                  &trans  &trans    &stat_show           &trans       &trans   &kp LEFT           &kp DOWN        &kp RIGHT       &trans  &trans
-&kp LEFT_SHIFT    &trans                  &trans  &trans    &rgb_matrix RGB_TOG  &tg_cal      &trans   &bt BT_SEL 0       &bt BT_SEL 1    &bt BT_SEL 2    &trans  &kp RIGHT_SHIFT
+&trans            &bt_clear BT_CLR_CMD 0  &trans         &trans    &kp LC(LS(TAB))      &kp LC(TAB)  &kp PG_UP     &kp LA(LEFT)  &kp UP    &kp LA(RIGHT)  &sel_word  &kp LA(BSPC)
+&kp LEFT_CONTROL  &trans                  &kp LEFT_SHIFT &none     &stat_show           &trans       &kp LG(LEFT)  &kp LEFT      &kp DOWN  &kp RIGHT      &kp LG(RIGHT)  &sel_line
+&kp LEFT_SHIFT    &trans                  &trans         &trans    &rgb_matrix RGB_TOG  &tg_cal      &kp PG_DN     &bt BT_SEL 0  &bt BT_SEL 1  &bt BT_SEL 2  &kp DEL  &kp RIGHT_SHIFT
                                                   &trans    &trans               &kp SPACE    &kp RET  &trans             &trans
             >;
         };
@@ -328,6 +379,16 @@
 &trans  &trans  &trans  &trans  &trans  &trans  &trans  &kp LC(N4)  &kp LC(N5)  &kp LC(N6)  &trans  &trans
 &trans  &trans  &trans  &trans  &trans  &trans  &trans  &kp LC(N1)  &kp LC(N2)  &kp LC(N3)  &trans  &trans
                          &trans  &trans  &trans  &trans  &kp LC(N0)  &trans
+            >;
+        };
+
+        nav_win_layer {
+            // Navegación en Windows (se activa sola con nav + Windows): palabra = Ctrl+flecha, línea = Inicio/Fin.
+            bindings = <
+&trans  &trans  &trans  &trans  &trans  &trans  &trans  &kp LC(LEFT)  &trans  &kp LC(RIGHT)  &sel_word_win  &kp LC(BSPC)
+&trans  &trans  &trans  &trans  &trans  &trans  &kp HOME  &trans  &trans  &trans  &kp END  &sel_line_win
+&trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+                         &trans  &trans  &trans  &trans  &trans  &trans
             >;
         };
     };

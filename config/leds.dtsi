@@ -192,6 +192,18 @@
         keys = <8 19 20 21>;
         fx_arr_dir { compatible = "keypaw,rgb-matrix-solid"; color = <0x00FF80>; };
     };
+    o_arr_edit: o_arr_edit {
+        compatible = "keypaw,rgb-overlay";
+        condition = <&c_arr>;
+        keys = <6 7 9 10 11 18 22 23 30 34>;
+        fx_arr_edit { compatible = "keypaw,rgb-matrix-solid"; color = <0x0060FF>; };
+    };
+    o_arr_tabs: o_arr_tabs {
+        compatible = "keypaw,rgb-overlay";
+        condition = <&c_arr>;
+        keys = <4 5 14>;
+        fx_arr_tabs { compatible = "keypaw,rgb-matrix-solid"; color = <0x8000FF>; };
+    };
     o_arr_bt: o_arr_bt {
         compatible = "keypaw,rgb-overlay";
         condition = <&c_arr>;
