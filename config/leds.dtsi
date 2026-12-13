@@ -19,9 +19,9 @@
 
 #include <dt-bindings/zmk/ext_power.h>
 
-#define LAYER_NUMBERS 1
-#define LAYER_ICONS 2
-#define LAYER_ARROWS 3
+#define LAYER_NUMBERS 2
+#define LAYER_ICONS 3
+#define LAYER_ARROWS 4
 
 / {
     rgb_conditions: rgb_conditions {
