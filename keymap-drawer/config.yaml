@@ -5,9 +5,9 @@ parse_config:
     "&dtap_tab": {t: "$$mdi:keyboard-tab$$", h: "2× Esc"}
     "&ss_dance": {t: "$$mdi:camera$$", h: "2×  3×"}
     "&bt_clear BT_CLR_CMD 0": {t: "$$mdi:bluetooth-off$$", h: "sostener 1s"}
-    "&bt BT_SEL 0": {t: "$$mdi:bluetooth$$", h: "BT1"}
-    "&bt BT_SEL 1": {t: "$$mdi:bluetooth$$", h: "BT2"}
-    "&bt BT_SEL 2": {t: "$$mdi:bluetooth$$", h: "BT3"}
+    "&bt BT_SEL 0": {t: "$$mdi:bluetooth$$", h: "Mac"}
+    "&bt BT_SEL 1": {t: "$$mdi:bluetooth$$", h: "Windows"}
+    "&bt BT_SEL 2": {t: "$$mdi:bluetooth$$", h: "iPad"}
     "&kp UP": "$$mdi:arrow-up$$"
     "&kp DOWN": "$$mdi:arrow-down$$"
     "&kp LEFT": "$$mdi:arrow-left$$"
@@ -34,8 +34,40 @@ parse_config:
     "&kp C_MUTE": "$$mdi:volume-off$$"
     "&kp C_BRI_DN": "$$mdi:brightness-5$$"
     "&kp C_BRI_UP": "$$mdi:brightness-7$$"
-    "&stat_show": {t: "$$mdi:information-outline$$", h: "estado"}
-    "&rgb_matrix RGB_TOG": {t: "$$mdi:lightbulb-outline$$", h: "luces"}
-    "&tg_cal": {t: "$$mdi:led-strip-variant$$", h: "calibrar"}
+    "&kp LA(LEFT)": {t: "$$mdi:arrow-left$$", h: "palabra"}
+    "&kp LA(RIGHT)": {t: "$$mdi:arrow-right$$", h: "palabra"}
+    "&kp LG(LEFT)": {t: "$$mdi:arrow-collapse-left$$", h: "línea"}
+    "&kp LG(RIGHT)": {t: "$$mdi:arrow-collapse-right$$", h: "línea"}
+    "&kp LA(BSPC)": {t: "$$mdi:backspace-outline$$", h: "palabra"}
+    "&kp LC(LS(TAB))": {t: "$$mdi:tab$$", h: "← pestaña"}
+    "&kp LC(TAB)": {t: "$$mdi:tab$$", h: "pestaña →"}
+    "&kp DEL": "$$mdi:backspace-reverse-outline$$"
+    "&mkp LCLK": {t: "$$mdi:mouse-left-click$$", h: "izq"}
+    "&mkp MCLK": {t: "$$mdi:mouse$$", h: "medio"}
+    "&mkp RCLK": {t: "$$mdi:mouse-right-click$$", h: "der"}
+    "&mmv MOVE_UP": {t: "$$mdi:cursor-move$$", h: "↑"}
+    "&mmv MOVE_DOWN": {t: "$$mdi:cursor-move$$", h: "↓"}
+    "&mmv MOVE_LEFT": {t: "$$mdi:cursor-move$$", h: "←"}
+    "&mmv MOVE_RIGHT": {t: "$$mdi:cursor-move$$", h: "→"}
+    "&msc SCRL_UP": {t: "$$mdi:mouse-scroll-wheel$$", h: "↑"}
+    "&msc SCRL_DOWN": {t: "$$mdi:mouse-scroll-wheel$$", h: "↓"}
+    "&msc SCRL_LEFT": {t: "$$mdi:mouse-scroll-wheel$$", h: "←"}
+    "&msc SCRL_RIGHT": {t: "$$mdi:mouse-scroll-wheel$$", h: "→"}
+    "&ss_win": {t: "$$mdi:camera$$", h: "2× 3×"}
+    "&wcmd": {t: "Ctrl", h: "⌘ en Win"}
+    "&wopt LCTRL LALT": {t: "Ctrl", h: "toca: Alt"}
+    "&wswitch": {t: "Alt+Tab", h: "⌘Tab"}
+    "&wcmd_q": {t: "Alt+F4", h: "⌃: Win+L"}
+    "&wcmd_f": {t: "F", h: "⌃: Fluent"}
+    "&wdel_line": {t: "$$mdi:backspace-outline$$", h: "línea"}
+    "&sel_word": {t: "sel", h: "palabra"}
+    "&sel_line": {t: "sel", h: "línea"}
+    "&sel_word_win": {t: "sel", h: "palabra"}
+    "&sel_line_win": {t: "sel", h: "línea"}
   zmk_combos:
     screenshot: {key: {t: "$$mdi:camera$$", h: "área"}}
+    screenshot_win: {key: {t: "$$mdi:camera$$", h: "recorte"}}
+    layer_a: {key: {t: "123 / 🔊"}}
+    layer_s: {key: {t: "símbolos"}}
+    layer_d: {key: {t: "nav", h: "toca = fija"}}
+    layer_f: {key: {t: "mouse"}}

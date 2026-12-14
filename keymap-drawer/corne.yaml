@@ -43,6 +43,49 @@ layers:
   - $$mdi:keyboard-return$$
   - $$mdi:apple-keyboard-command$$
   - $$mdi:apple-keyboard-option$$
+  windows:
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: Ctrl, h: ⌘ en Win}
+  - {t: '$$mdi:camera$$', h: 2× 3×}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: Ctrl, h: ⌘ en Win}
+  - {t: Ctrl, h: 'toca: Alt'}
   numbers:
   - $$mdi:keyboard-tab$$
   - ''
@@ -80,7 +123,7 @@ layers:
   - '3'
   - /
   - '*'
-  - $$mdi:apple-keyboard-command$$
+  - {t: ▽, type: trans}
   - {type: held}
   - $$mdi:keyboard-space$$
   - $$mdi:keyboard-return$$
@@ -123,65 +166,329 @@ layers:
   - ^
   - '?'
   - $$mdi:apple-keyboard-shift$$
-  - $$mdi:apple-keyboard-command$$
+  - {t: ▽, type: trans}
   - {type: held}
   - $$mdi:keyboard-space$$
   - $$mdi:keyboard-return$$
-  - $$mdi:apple-keyboard-command$$
-  - $$mdi:apple-keyboard-option$$
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
   arrows:
   - {t: ▽, type: trans}
   - {t: '$$mdi:bluetooth-off$$', h: sostener 1s}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
+  - {t: '$$mdi:tab$$', h: ← pestaña}
+  - {t: '$$mdi:tab$$', h: pestaña →}
+  - PG UP
+  - {t: '$$mdi:arrow-left$$', h: palabra}
   - $$mdi:arrow-up$$
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - $$mdi:backspace-outline$$
+  - {t: '$$mdi:arrow-right$$', h: palabra}
+  - {t: sel, h: palabra}
+  - {t: '$$mdi:backspace-outline$$', h: palabra}
   - $$mdi:apple-keyboard-control$$
   - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
+  - $$mdi:apple-keyboard-shift$$
   - {type: held}
-  - {t: '$$mdi:information-outline$$', h: estado}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
+  - {t: '$$mdi:arrow-collapse-left$$', h: línea}
   - $$mdi:arrow-left$$
   - $$mdi:arrow-down$$
   - $$mdi:arrow-right$$
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
+  - {t: '$$mdi:arrow-collapse-right$$', h: línea}
+  - {t: sel, h: línea}
   - $$mdi:apple-keyboard-shift$$
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
-  - {t: '$$mdi:lightbulb-outline$$', h: luces}
-  - {t: '$$mdi:led-strip-variant$$', h: calibrar}
   - {t: ▽, type: trans}
-  - {t: '$$mdi:bluetooth$$', h: BT1}
-  - {t: '$$mdi:bluetooth$$', h: BT2}
-  - {t: '$$mdi:bluetooth$$', h: BT3}
   - {t: ▽, type: trans}
+  - PG DN
+  - {t: '$$mdi:bluetooth$$', h: Mac}
+  - {t: '$$mdi:bluetooth$$', h: Windows}
+  - {t: '$$mdi:bluetooth$$', h: iPad}
+  - $$mdi:backspace-reverse-outline$$
   - $$mdi:apple-keyboard-shift$$
-  - $$mdi:apple-keyboard-command$$
+  - {t: ▽, type: trans}
   - {type: held}
   - $$mdi:keyboard-space$$
   - $$mdi:keyboard-return$$
-  - $$mdi:apple-keyboard-command$$
-  - $$mdi:apple-keyboard-option$$
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  mouse:
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: '$$mdi:mouse-scroll-wheel$$', h: ↑}
+  - {t: '$$mdi:cursor-move$$', h: ↑}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: '$$mdi:mouse-left-click$$', h: izq}
+  - {t: '$$mdi:mouse$$', h: medio}
+  - {t: '$$mdi:mouse-right-click$$', h: der}
+  - {type: held}
+  - {t: ▽, type: trans}
+  - {t: '$$mdi:mouse-scroll-wheel$$', h: ←}
+  - {t: '$$mdi:cursor-move$$', h: ←}
+  - {t: '$$mdi:cursor-move$$', h: ↓}
+  - {t: '$$mdi:cursor-move$$', h: →}
+  - {t: '$$mdi:mouse-scroll-wheel$$', h: →}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: '$$mdi:mouse-scroll-wheel$$', h: ↓}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {type: held}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  wcmd:
+  - {t: Alt+Tab, h: ⌘Tab}
+  - {t: Alt+F4, h: '⌃: Win+L'}
+  - Ctl+W
+  - Ctl+E
+  - Ctl+R
+  - Ctl+T
+  - Ctl+Y
+  - Ctl+U
+  - Ctl+I
+  - Ctl+O
+  - Ctl+P
+  - {t: '$$mdi:backspace-outline$$', h: línea}
+  - {t: ▽, type: trans}
+  - Ctl+A
+  - Ctl+S
+  - Ctl+D
+  - {t: F, h: '⌃: Fluent'}
+  - Ctl+G
+  - Ctl+H
+  - Ctl+J
+  - Ctl+K
+  - Ctl+L
+  - Ctl+;
+  - Ctl+'
+  - {t: ▽, type: trans}
+  - Ctl+Z
+  - Ctl+X
+  - Ctl+C
+  - Ctl+V
+  - Ctl+B
+  - Ctl+N
+  - Ctl+M
+  - Ctl+,
+  - Ctl+.
+  - Ctl+/
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - Alt+SPACE
+  - Ctl+RET
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  wswap:
+  - $$mdi:keyboard-tab$$
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  wcmd_arrows:
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - Ctl+HOME
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {type: held}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - HOME
+  - Ctl+END
+  - END
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {type: held}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  wcmd_numbers:
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - Ctl+7
+  - Ctl+8
+  - Ctl+9
+  - Ctl+0
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {type: held}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - Ctl+4
+  - Ctl+5
+  - Ctl+6
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - Ctl+1
+  - Ctl+2
+  - Ctl+3
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {type: held}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - Ctl+0
+  - {t: ▽, type: trans}
+  nav_win:
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - Ctl+LEFT
+  - {t: ▽, type: trans}
+  - Ctl+RIGHT
+  - {t: sel, h: palabra}
+  - Ctl+BSPC
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {type: held}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - HOME
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - END
+  - {t: sel, h: línea}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {type: held}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
 combos:
 - p: [13, 37]
-  k: {t: Ctl+A, h: numbers}
-  l: [default]
+  k: 123 / 🔊
+  l: [default, windows, wcmd]
 - p: [14, 37]
-  k: {t: Ctl+S, h: icons}
-  l: [default]
+  k: símbolos
+  l: [default, windows, wcmd]
 - p: [15, 37]
-  k: {t: Ctl+D, h: arrows}
-  l: [default]
+  k: {t: nav, h: toca = fija}
+  l: [default, windows, wcmd, arrows, nav_win]
 - p: [37, 4]
   k: {t: '$$mdi:camera$$', h: área}
   l: [default]
+- p: [37, 4]
+  k: {t: '$$mdi:camera$$', h: recorte}
+  l: [windows]
+- p: [16, 37]
+  k: mouse
+  l: [default, windows]

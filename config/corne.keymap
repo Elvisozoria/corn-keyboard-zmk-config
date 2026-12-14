@@ -1,7 +1,6 @@
 #include <behaviors.dtsi>
 #include <dt-bindings/zmk/bt.h>
 #include <dt-bindings/zmk/keys.h>
-#include <dt-bindings/zmk/rgb.h>
 #include <dt-bindings/zmk/pointing.h>
 
 // Orden de capas. L_WIN la prende/apaga src/os_layer.c según el perfil BT (BT2 = Windows).
@@ -16,7 +15,6 @@
 #define L_WCMD_ARR 8
 #define L_WCMD_NUM 9
 #define L_NAV_WIN 10
-#include "leds.dtsi"
 
 / {
     behaviors {
@@ -262,7 +260,7 @@
         };
 
         windows_layer {
-            // Se prende sola en BT2 (src/os_layer.c). Solo cambia los pulgares; lo demás pasa igual.
+            // Se prende sola en el perfil de Windows (src/os_layer.c). Solo cambia los pulgares; lo demás pasa igual.
             // Cmd (pulgares) -> capa wcmd (Ctrl + tecla). Option: sostenido = Ctrl, tocado = Alt.
             // Pulgar del medio: 2 toques = Impr Pant, 3 toques = recorte (Win+Shift+S).
             bindings = <
@@ -305,37 +303,36 @@
         };
 
         arrows_layer: arrows_layer {
-            // Navegación y edición. Sostener D + 📸 (pulgar izq.) = momentáneo; tocarlas juntas = queda fija
-            // (los LEDs se quedan prendidos); tocarlas otra vez = se apaga.
+            // Navegación y edición. Sostener D + 📸 (pulgar izq.) = momentáneo; tocarlas juntas = queda fija;
+            // tocarlas otra vez = se apaga.
             // -----------------------------------------------------------------------------------------
             // |      |CLR* |     |     |⇤tab |tab⇥ |   |PgUp |⇠pal | UP  |pal⇢ |selpal|⌫pal |
-            // | CTRL |     |SHFT | (D) | ⓘ  |     |   |⇤lín |LEFT |DOWN |RIGHT|lín⇥ |sellín|
-            // | SHFT |     |     |     | 💡  | CAL |   |PgDn | BT1 | BT2 | BT3 |Supr | SHFT |
+            // | CTRL |     |SHFT | (D) |     |     |   |⇤lín |LEFT |DOWN |RIGHT|lín⇥ |sellín|
+            // | SHFT |     |     |     |     |     |   |PgDn | Mac | Win |iPad |Supr | SHFT |
             //                    | GUI |     | SPC |   | ENT | GUI | ALT |
             // S = Shift: sostenla y todo lo de la derecha selecciona en vez de moverse.
-            // En Windows (BT2) la capa nav_win cambia palabra/línea a Ctrl+flecha, Inicio y Fin.
+            // En Windows (perfil Win) la capa nav_win cambia palabra/línea a Ctrl+flecha, Inicio y Fin.
             // CLR* = borra el perfil Bluetooth actual, solo sosteniendo 1 segundo.
-            // ⓘ = resumen 4 s (batería + Bluetooth). 💡 = apaga/enciende todas las luces.
-            // CAL = calibración de LEDs (un punto recorre la cadena; tócala otra vez para parar).
 
             bindings = <
 &trans            &bt_clear BT_CLR_CMD 0  &trans         &trans    &kp LC(LS(TAB))      &kp LC(TAB)  &kp PG_UP     &kp LA(LEFT)  &kp UP    &kp LA(RIGHT)  &sel_word  &kp LA(BSPC)
-&kp LEFT_CONTROL  &trans                  &kp LEFT_SHIFT &none     &stat_show           &trans       &kp LG(LEFT)  &kp LEFT      &kp DOWN  &kp RIGHT      &kp LG(RIGHT)  &sel_line
-&kp LEFT_SHIFT    &trans                  &trans         &trans    &rgb_matrix RGB_TOG  &tg_cal      &kp PG_DN     &bt BT_SEL 0  &bt BT_SEL 1  &bt BT_SEL 2  &kp DEL  &kp RIGHT_SHIFT
+&kp LEFT_CONTROL  &trans                  &kp LEFT_SHIFT &none     &trans               &trans       &kp LG(LEFT)  &kp LEFT      &kp DOWN  &kp RIGHT      &kp LG(RIGHT)  &sel_line
+&kp LEFT_SHIFT    &trans                  &trans         &trans    &trans               &trans       &kp PG_DN     &bt BT_SEL 0  &bt BT_SEL 1  &bt BT_SEL 2  &kp DEL  &kp RIGHT_SHIFT
                                                   &trans    &trans               &kp SPACE    &kp RET  &trans             &trans
             >;
         };
 
         mouse_layer {
             // -----------------------------------------------------------------------------------------
-            // |      |     |     |     |     |     |   |     | ⇡scr|  ↑  | ⇣scr|     |      |
-            // | CTRL | MID | DER | IZQ | (F) |     |   |←scr |  ←  |  ↓  |  →  |scr→ |      |
-            // | SHFT |     |     |     |     |     |   |     |     |     |     |     | SHFT |
-            // Se sostiene con F + pulgar del medio. Arrastrar: deja D apretada y mueve con I J K L.
+            // |      |     |     |     |     |     |   |     | ⇡scr|  ↑  |     |     |      |
+            // | CTRL | IZQ | MID | DER | (F) |     |   |←scr |  ←  |  ↓  |  →  |scr→ |      |
+            // | SHFT |     |     |     |     |     |   |     | ⇣scr|     |     |     | SHFT |
+            // Se sostiene con F + pulgar del medio. Clics como en un mouse: A izq, S medio, D der.
+            // Arrastrar: deja A apretada y mueve con I J K L. Scroll vertical en la columna U/M (como una rueda).
             bindings = <
-&trans  &trans  &trans  &trans  &trans  &trans  &trans  &msc SCRL_UP  &mmv MOVE_UP  &msc SCRL_DOWN  &trans  &trans
-&trans  &mkp MCLK  &mkp RCLK  &mkp LCLK  &none  &trans  &msc SCRL_LEFT  &mmv MOVE_LEFT  &mmv MOVE_DOWN  &mmv MOVE_RIGHT  &msc SCRL_RIGHT  &trans
-&trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+&trans  &trans  &trans  &trans  &trans  &trans  &trans  &msc SCRL_UP  &mmv MOVE_UP  &trans  &trans  &trans
+&trans  &mkp LCLK  &mkp MCLK  &mkp RCLK  &none  &trans  &msc SCRL_LEFT  &mmv MOVE_LEFT  &mmv MOVE_DOWN  &mmv MOVE_RIGHT  &msc SCRL_RIGHT  &trans
+&trans  &trans  &trans  &trans  &trans  &trans  &trans  &msc SCRL_DOWN  &trans  &trans  &trans  &trans
                          &trans  &trans  &trans  &trans  &trans  &trans
             >;
         };
