@@ -29,3 +29,10 @@ include:
     shield: corne_left
   - board: nice_nano//zmk
     shield: corne_right
+  # Herramientas de diagnóstico (no son el firmware de uso diario)
+  - board: nice_nano//zmk
+    shield: settings_reset
+  - board: nice_nano//zmk
+    shield: corne_left
+    snippet: zmk-usb-logging
+    artifact-name: corne_left_usb_logging
