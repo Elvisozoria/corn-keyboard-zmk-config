@@ -273,15 +273,15 @@
 
         numbers_layer {
             // -----------------------------------------------------------------------------------------
-            // |  TAB |     |     | ⏮  | ⏭  |     |   |     |  7  |  8  |  9  |  0  | BSPC |
-            // | CTRL |     | 🔉  | 🔊  | ⏯  | 🔇  |   |     |  4  |  5  |  6  |  -  |  +   |
+            // |  TAB |     | ⏮  | ⏯  | ⏭  |     |   |     |  7  |  8  |  9  |  0  | BSPC |
+            // | CTRL |     | 🔇  | 🔉  | 🔊  |     |   |     |  4  |  5  |  6  |  -  |  +   |
             // | SHFT |     |     | 🔅  | 🔆  |     |   |     |  1  |  2  |  3  |  /  |  *   |
             //                    | GUI |     | SPC |   | ENT |  0  |  .  |
             // Multimedia en los dedos libres mientras el meñique sostiene A: anular, medio e índice.
 
             bindings = <
-&kp TAB           &none  &none        &kp C_PREV    &kp C_NEXT    &none          &none    &kp N7  &kp N8   &kp N9  &kp N0     &kp BSPC
-&kp LEFT_CONTROL  &none  &kp C_VOL_DN &kp C_VOL_UP  &kp C_PP      &kp C_MUTE     &none    &kp N4  &kp N5   &kp N6  &kp MINUS  &kp PLUS
+&kp TAB           &none  &kp C_PREV   &kp C_PP      &kp C_NEXT    &none          &none    &kp N7  &kp N8   &kp N9  &kp N0     &kp BSPC
+&kp LEFT_CONTROL  &none  &kp C_MUTE   &kp C_VOL_DN  &kp C_VOL_UP  &none          &none    &kp N4  &kp N5   &kp N6  &kp MINUS  &kp PLUS
 &kp LSHFT         &none  &none        &kp C_BRI_DN  &kp C_BRI_UP  &none          &none    &kp N1  &kp N2   &kp N3  &kp FSLH   &kp ASTRK
                                       &trans        &trans        &kp SPACE      &kp RET  &kp N0  &kp DOT
             >;
